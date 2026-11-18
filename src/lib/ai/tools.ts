@@ -38,18 +38,6 @@ export const portfolioTools = {
     }),
   }),
 
-  showResume: tool({
-    description:
-      "Render a resume / CV download card. Call this when the user asks for his CV, resume, or to download it.",
-    inputSchema: z.object({}),
-    execute: async () => ({
-      name: portfolioData.name,
-      title: portfolioData.title,
-      urlEn: "/cv-jesus-obulan-en.pdf",
-      urlNl: "/cv-jesus-obulan-nl.pdf",
-    }),
-  }),
-
   showSkills: tool({
     description:
       "Render a skills card grouped by category. Call this when the user asks about Jesus's skills, tech stack, or which technologies he knows.",

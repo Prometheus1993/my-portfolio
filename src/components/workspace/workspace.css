@@ -1,0 +1,91 @@
+.wos {
+  --wos-accent: #f2a65a;
+  --wos-accent-soft: rgba(242, 166, 90, 0.35);
+  --wos-ink: #ece8e1;
+  --wos-mute: #9a968f;
+  --wos-steel: #6f8fae;
+  font-family: var(--font-wos-sans), system-ui, sans-serif;
+  color: var(--wos-ink);
+}
+
+.wos-mono {
+  font-family: var(--font-wos-mono), ui-monospace, monospace;
+}
+
+.wos-glass {
+  background: rgba(16, 22, 30, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(22px) saturate(140%);
+  box-shadow:
+    0 20px 50px -20px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.wos-glass.wos-win-focused {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 36px 80px -16px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+.wos-win-titlebar-focused {
+  background-color: #1b2430;
+}
+.wos-glass.wos-win-idle {
+  box-shadow:
+    0 10px 24px -14px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.wos ::selection {
+  background: var(--wos-accent-soft);
+  color: var(--wos-ink);
+}
+
+.wos :is(button, a):focus-visible {
+  outline: 2px solid var(--wos-accent);
+  outline-offset: 2px;
+}
+
+.wos-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.875rem;
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: background 0.15s, border-color 0.15s;
+}
+.wos-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.wos-btn-primary {
+  background: transparent;
+  color: var(--wos-ink);
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  border-color: rgba(236, 232, 225, 0.45);
+}
+.wos-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(236, 232, 225, 0.8);
+}
+
+.wos-btn-accent {
+  background: var(--wos-accent);
+  color: #1a1206;
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: 0 0 22px -4px var(--wos-accent-soft);
+}
+.wos-btn-accent:hover {
+  background: #f7b878;
+}
+
+.wos .wos-tb:focus-visible {
+  outline-offset: -2px;
+}

@@ -25,8 +25,6 @@ const EXTERNAL = [
   { label: "GitHub", href: ext(portfolioData.contact.github) },
   { label: "LinkedIn", href: ext(portfolioData.contact.linkedin) },
   { label: "Email", href: `mailto:${portfolioData.contact.email}` },
-  { label: "Download CV (English)", href: "/cv-jesus-obulan-en.pdf" },
-  { label: "Download CV (Dutch)", href: "/cv-jesus-obulan-nl.pdf" },
 ];
 
 const itemClass =

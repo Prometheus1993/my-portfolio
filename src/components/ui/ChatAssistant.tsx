@@ -6,13 +6,11 @@ import { useState, useRef, useEffect, FormEvent, ComponentProps } from "react";
 import { useChatPanel } from "@/components/chat/ChatContext";
 import ProjectCardChat from "@/components/ui/chat/ProjectCardChat";
 import ContactCardChat from "@/components/ui/chat/ContactCardChat";
-import ResumeCardChat from "@/components/ui/chat/ResumeCardChat";
 import SkillsCardChat from "@/components/ui/chat/SkillsCardChat";
 import CardSkeleton from "@/components/ui/chat/CardSkeleton";
 
 type ProjectData = ComponentProps<typeof ProjectCardChat>["data"];
 type ContactData = ComponentProps<typeof ContactCardChat>["data"];
-type ResumeData = ComponentProps<typeof ResumeCardChat>["data"];
 type SkillsData = ComponentProps<typeof SkillsCardChat>["data"];
 
 export default function ChatAssistant() {
@@ -121,8 +119,6 @@ export default function ChatAssistant() {
                           return <ProjectCardChat key={i} data={part.output as ProjectData} />;
                         case "showContact":
                           return <ContactCardChat key={i} data={part.output as ContactData} />;
-                        case "showResume":
-                          return <ResumeCardChat key={i} data={part.output as ResumeData} />;
                         case "showSkills":
                           return <SkillsCardChat key={i} data={part.output as SkillsData} />;
                         default:
