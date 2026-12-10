@@ -74,14 +74,6 @@ const HeroSection = () => {
             GitHub ↗
           </a>
           <a
-            href="/cv-jesus-obulan-en.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
-          >
-            CV ↗
-          </a>
-          <a
             href={`mailto:${portfolioData.contact.email}`}
             className="transition-colors hover:text-foreground"
           >

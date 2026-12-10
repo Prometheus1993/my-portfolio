@@ -28,16 +28,16 @@ const nextConfig: NextConfig = {
     ],
   },
 
-  // Old routes folded into the one-page home + /work/[slug] case studies.
+  // Keep redirects to archived sections and case studies working.
   async redirects() {
     return [
-      { source: '/projects', destination: '/#work', permanent: true },
+      { source: '/projects', destination: '/archive#work', permanent: true },
       { source: '/projects/road-to-ragnarok', destination: '/work/road-to-ragnarok', permanent: true },
       { source: '/projects/brightest-pom-generator', destination: '/work/brightest', permanent: true },
-      { source: '/projects/:slug*', destination: '/#work', permanent: false },
-      { source: '/about', destination: '/#about', permanent: true },
-      { source: '/experience', destination: '/#work', permanent: true },
-      { source: '/contact', destination: '/#contact', permanent: true },
+      { source: '/projects/:slug*', destination: '/archive#work', permanent: false },
+      { source: '/about', destination: '/archive#about', permanent: true },
+      { source: '/experience', destination: '/archive#work', permanent: true },
+      { source: '/contact', destination: '/archive#contact', permanent: true },
     ];
   },
 };

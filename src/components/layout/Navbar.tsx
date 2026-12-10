@@ -6,10 +6,10 @@ import { usePathname } from "next/navigation";
 import { useCommandPalette } from "@/components/yorha/CommandPaletteContext";
 
 const navLinks = [
-  { href: "/#work", label: "Work" },
-  { href: "/#capabilities", label: "Skills" },
-  { href: "/#about", label: "About" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/archive#work", label: "Work" },
+  { href: "/archive#capabilities", label: "Skills" },
+  { href: "/archive#about", label: "About" },
+  { href: "/archive#contact", label: "Contact" },
 ];
 
 const Navbar = () => {
@@ -30,6 +30,7 @@ const Navbar = () => {
 
   return (
     <nav
+      aria-label="Portfolio"
       className={`sticky top-0 z-40 transition-all duration-300 ${
         scrolled
           ? "backdrop-blur-md bg-bone/85 border-b border-line"
@@ -80,10 +81,10 @@ const Navbar = () => {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            aria-label="Open command menu"
+            title="Open command menu (⌘K)"
             className="flex items-center gap-1.5 border border-line px-2 py-1 text-[10px] text-foreground-muted transition-colors hover:border-ink hover:text-foreground"
           >
-            <span aria-hidden>⌘</span>K
+            Menu
           </button>
         </div>
 
@@ -92,10 +93,10 @@ const Navbar = () => {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            aria-label="Open command menu"
+            title="Open command menu (⌘K)"
             className="p-2 font-mono text-xs text-foreground-muted"
           >
-            ⌘K
+            Menu
           </button>
           <button
             onClick={() => setMenuOpen(!menuOpen)}

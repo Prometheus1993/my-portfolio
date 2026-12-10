@@ -1,0 +1,77 @@
+<div id="window-colors">
+  <div class="viz-controls">
+    <label class="form-label" for="window-palette">Vensterkleur</label>
+    <select class="form-select" id="window-palette">
+      <option value="titanium">Warm titanium — mijn voorkeur</option>
+      <option value="graphite">Smoked graphite — donkerder</option>
+      <option value="stone">Weathered stone — zachter beige</option>
+    </select>
+  </div>
+  <div class="color-stage" aria-label="Venster op de donkere achtergrond van de Workspace">
+    <section class="sample-window" aria-label="Solace kleurvoorstel">
+      <header class="window-bar"><span>~/solace</span><span class="window-controls" aria-hidden="true"><i data-lucide="minus"></i><i data-lucide="square"></i><i data-lucide="x"></i></span></header>
+      <div class="window-content">
+        <div class="window-heading"><h2>Solace</h2><span>A local-first<br>personal OS.</span></div>
+        <p>Training, school deadlines, books &amp; manga.<br>Everything in one personal workspace.</p>
+        <div class="sample-rule"></div>
+        <div class="sample-footer"><button type="button" class="project-action">Open project<i data-lucide="arrow-right" aria-hidden="true"></i></button><span>Source <i data-lucide="arrow-up-right" aria-hidden="true"></i></span></div>
+      </div>
+    </section>
+  </div>
+  <div class="palette-caption text-small text-muted" aria-live="polite"><span id="palette-name">Warm titanium</span><span id="palette-values">Venster #555B5B · Titelbalk #464D4E</span></div>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&display=swap');
+#window-colors .color-stage{margin-top:16px;padding:32px 24px;background:#10141a;border-radius:10px;}
+#window-colors .sample-window{--surface:#555b5b;--chrome:#464d4e;--ink:#f3efe7;--muted:#d0d2cc;--action:#d4c3aa;--action-ink:#242b2e;max-width:530px;margin:auto;overflow:hidden;background:var(--surface);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:12px;font-family:Arial,sans-serif;box-shadow:0 16px 32px -16px #0009;}
+#window-colors .window-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--chrome);border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);font-family:monospace;font-size:11px;letter-spacing:.03em;color:var(--muted);}
+#window-colors .window-controls{display:flex;align-items:center;gap:14px;}
+#window-colors .window-controls svg{width:12px;height:12px;}
+#window-colors .window-content{padding:26px;}
+#window-colors .window-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;}
+#window-colors .window-heading h2{margin:0;font-family:Oswald,Arial,sans-serif;font-size:48px;font-weight:400;line-height:1.1;letter-spacing:-.025em;}
+#window-colors .window-heading>span{font-size:12px;line-height:1.6;text-align:right;color:var(--muted);}
+#window-colors .window-content>p{margin:22px 0;font-size:14px;line-height:1.8;color:var(--muted);}
+#window-colors .sample-rule{height:1px;background:color-mix(in srgb,var(--ink) 20%,transparent);margin-bottom:20px;}
+#window-colors .sample-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+#window-colors .project-action{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:44px;padding:10px 14px;border:0;border-radius:4px;background:var(--action);color:var(--action-ink);font-size:12px;font-weight:400;font-family:inherit;}
+#window-colors .sample-footer>span{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink);}
+#window-colors .sample-footer svg{width:16px;height:16px;}
+#window-colors .palette-caption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:12px;}
+@media(max-width:440px){#window-colors .color-stage{padding:24px 12px;}#window-colors .window-content{padding:20px;}#window-colors .sample-footer{gap:10px;}#window-colors .project-action{gap:14px;}#window-colors .palette-caption{flex-direction:column;}}
+</style>
+<script>
+(function(){
+  const root=document.getElementById('window-colors');
+  const panel=root.querySelector('.sample-window');
+  const picker=root.querySelector('#window-palette');
+  const themes={
+    titanium:{name:'Warm titanium',surface:'#555b5b',chrome:'#464d4e',ink:'#f3efe7',muted:'#d0d2cc',action:'#d4c3aa',actionInk:'#242b2e'},
+    graphite:{name:'Smoked graphite',surface:'#282f35',chrome:'#20272d',ink:'#e7e7e2',muted:'#b7c0c5',action:'#bfcbd0',actionInk:'#20272d'},
+    stone:{name:'Weathered stone',surface:'#aaa69b',chrome:'#969489',ink:'#20292c',muted:'#374447',action:'#252d30',actionInk:'#f1e9db'}
+  };
+  const saved=window.openai?.widgetState?.modelContent?.palette;
+  if(saved && themes[saved]) picker.value=saved;
+  const state={...themes[picker.value]};
+  function render(){
+    for(const key of ['surface','chrome','ink','muted','action']) panel.style.setProperty('--'+key,state[key]);
+    panel.style.setProperty('--action-ink',state.actionInk);
+    root.querySelector('#palette-name').textContent=state.name;
+    root.querySelector('#palette-values').textContent='Venster '+state.surface.toUpperCase()+' · Titelbalk '+state.chrome.toUpperCase();
+  }
+  picker.addEventListener('change',()=>{
+    Object.assign(state,themes[picker.value]);render();
+    window.openai?.setWidgetState?.({modelContent:{palette:picker.value,name:state.name},privateContent:null})?.catch(()=>{});
+  });
+  window.addEventListener('openai:set_globals',event=>{
+    const chosen=event.detail?.globals?.widgetState?.modelContent?.palette;
+    if(chosen && themes[chosen]){picker.value=chosen;Object.assign(state,themes[chosen]);render();}
+  });
+  render();
+  if(globalThis.Tweak){
+    const tweak=new Tweak({container:panel,onChange:render});
+    tweak.addColorPicker(state,'surface',{label:'Vensterachtergrond',reference:'--surface'});
+    tweak.addColorPicker(state,'chrome',{label:'Titelbalk',reference:'--chrome'});
+  }
+})();
+</script>

@@ -1,0 +1,18 @@
+{
+  "video": {
+    "src": "/sites/solace/showcase.mp4",
+    "poster": "/sites/solace/showcase-poster.jpg",
+    "label": "Solace showcase: training stats, school deadlines, books and manga, Garmin sync, Spotify and weather"
+  },
+  "fullVideo": {
+    "src": "/sites/solace/demo.mp4",
+    "label": "Watch the full demo (1:03)"
+  },
+  "credits": "/sites/solace/showcase-credits.txt",
+  "images": [
+    {
+      "src": "/sites/solace-desk-print.webp",
+      "alt": "Solace desk with hologram, bookcase and terminal"
+    }
+  ]
+}

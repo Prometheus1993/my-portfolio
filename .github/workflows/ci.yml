@@ -21,11 +21,8 @@ jobs:
       - run: npm ci
       - name: Lint
         run: npm run lint
-      # Fast, deterministic gates — no browser needed.
-      - name: WCAG contrast gate
-        run: npm run test:contrast
-      - name: AI prompt-injection guard evals
-        run: npm run test:ai-guard
+      - name: Contrast and public GitHub activity checks
+        run: npm run verify
       - name: Production build (type-checks the whole app)
         run: npm run build
 

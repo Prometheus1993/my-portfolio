@@ -1,0 +1,13 @@
+# Recent GitHub commits
+
+- Owner/coordinator: Codex, 2026-11-15.
+- Branch/worktree: `workspace-os`, current repository; base `5257301` plus existing uncommitted changes, preserved.
+- Goal (updated by user): show only the latest public non-portfolio commit below the terminal, plus the GitHub contribution calendar. Include merges so current Solace updates are represented.
+- Scope: GitHub commit/contribution routes, activity/calendar components, HTML calendar parser, Desktop integration and focused checks.
+- Acceptance: real public commits authored by Prometheus1993; server caching; usable GitHub link on failure; compact styling matching existing terminal; no credentials required or exposed.
+- Status: complete, uncommitted. User requests one commit, excluding portfolio, and contribution grid.
+- Evidence: anonymous GitHub search API request succeeds and returns commit metadata.
+- Changes: anonymous server-side commit search sorted by authored date, excluding `Prometheus1993/my-portfolio` in both query and result filter, returning one subject with safe link. Merges included to represent recent Solace releases. Browser commit request bypasses its HTTP cache while server data retains hourly caching. New calendar reads only dates, activity levels and counts from GitHub's public contribution HTML; markup is never forwarded. Full-year calendar uses matching blue-gray palette, day tooltips, total, legend and accessible link to GitHub. The calendar represents the whole public profile, including portfolio activity; only the individual commit excludes portfolio. Both upstream requests have hourly fetch/CDN caching, 8-second timeout, independent loading/fallback handling and uncached 503 responses on failure.
+- Executed evidence: `node --test scripts/test-github-commits.mjs scripts/test-github-contributions.mjs` PASS (5 tests: exclusion/one result, upstream failures, empty results, chronological HTML parsing/counts, changed/invalid markup); parser against downloaded real GitHub HTML yields 365 days / 168 contributions; targeted ESLint, `npx tsc --noEmit`, `git diff --check` PASS. Native Brave `/preview` confirms full grid and exactly one Solace commit from Nov 13, with no portfolio commit displayed.
+- Limitations: GitHub search covers indexed default-branch commits attributed to this account, not unpublished/local work or private repositories. Public contribution HTML is not a versioned API; unexpected markup fails safely and may require adapting the parser. No deployment or production build performed. Current node is 26.13.0 although package engine targets 24.x; tests emit a module-type warning without failure.
+- Exact next step: user visual review in local preview; add Solace showcase recording when supplied.

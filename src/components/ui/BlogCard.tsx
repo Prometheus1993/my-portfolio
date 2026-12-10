@@ -33,7 +33,7 @@ const BlogCard: React.FC<BlogCardProps> = ({
           {!isCompact &&
             tags.slice(0, 2).map((tag) => (
               <Link key={tag} href={`/blog/tag/${tag.toLowerCase()}`}>
-                <span className="inline-block text-sm md:text-xs font-medium px-3 py-1 min-h-[32px] flex items-center rounded-full bg-red-ink text-accent touch-manipulation">
+                <span className="inline-block text-sm md:text-xs font-medium px-3 py-1 min-h-[32px] flex items-center rounded-full bg-red-ink text-bone touch-manipulation">
                   {tag}
                 </span>
               </Link>

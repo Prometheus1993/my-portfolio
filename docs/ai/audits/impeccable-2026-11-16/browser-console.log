@@ -1,0 +1,45 @@
+forward-logs-shared.ts:120 Download the React DevTools for a better development experience: https://react.dev/link/react-devtools
+forward-logs-shared.ts:120 [HMR] connected
+intercept-console-error.ts:48 A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollHandler renderTree={{...}}>
+        <InnerScrollHandler scrollRef={{scrollRef:null, ...}} renderTree={{...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={{...}} forbidden={undefined} unauthorized={undefined}>
+                <HTTPAccessFallbackErrorBoundary pathname="/preview" notFound={{...}} forbidden={undefined} ...>
+                  <RedirectBoundary>
+                    <RedirectErrorBoundary router={{...}}>
+                      <InnerLayoutRouter url="/preview" tree={[...]} params={{}} renderTree={{...}} segmentPath={[...]} ...>
+                        <SegmentViewNode type="layout" pagePath="(os)/layou...">
+                          <SegmentTrieNode>
+                          <link>
+                          <script>
+                          <OsRootLayout>
+                            <html
+                              lang="en"
++                             className="geist_7f1d761e-module__OaZCFG__variable geist_mono_9a46d5e0-module__qGxTUa__v..."
+-                             className="geist_7f1d761e-module__OaZCFG__variable geist_mono_9a46d5e0-module__qGxTUa__v..."
+                            >
+                      ...
+          ...
+
+error @ intercept-console-error.ts:48
+forward-logs-shared.ts:120 [Vercel Speed Insights] Debug mode is enabled by default in development. No requests will be sent to the server.
+forward-logs-shared.ts:120 [Vercel Web Analytics] Debug mode is enabled by default in development. No requests will be sent to the server.
+forward-logs-shared.ts:120 [Vercel Web Analytics] Running queued event pageview Object
+forward-logs-shared.ts:120 [Vercel Web Analytics] Running queued event pageview Object
+forward-logs-shared.ts:120 [Vercel Web Analytics] [view] http://localhost:3000/preview Object /_vercel/insights/view
+forward-logs-shared.ts:120 [Vercel Web Analytics] [view] http://localhost:3000/preview Object /_vercel/insights/view
