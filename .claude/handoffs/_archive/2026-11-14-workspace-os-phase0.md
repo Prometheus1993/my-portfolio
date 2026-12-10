@@ -1,3 +1,5 @@
+ARCHIVED 2026-12-10: superseded. Phase 0 committed (1ecd12c), chatbot removed since; user closed this handoff. No commit hash for the archive itself.
+
 # Handoff: Workspace OS portfolio revamp, phase 0
 
 Date: 2026-11-14. Branch: `workspace-os` (NOT committed, NOT pushed; main/prod untouched).
