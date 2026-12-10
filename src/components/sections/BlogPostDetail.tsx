@@ -119,7 +119,7 @@ const BlogPostDetail: React.FC<BlogPostDetailProps> = ({
             <div className="flex flex-wrap justify-center gap-2 mb-4">
               {post.tags.map((tag) => (
                 <Link key={tag} href={`/blog/tag/${tag.toLowerCase()}`}>
-                  <span className="inline-flex items-center text-xs font-medium px-2.5 py-0.5 rounded-full bg-red-ink text-accent">
+                  <span className="inline-flex items-center text-xs font-medium px-2.5 py-0.5 rounded-full bg-red-ink text-bone">
                     <FaTag className="mr-1" size={10} />
                     {tag}
                   </span>
@@ -193,12 +193,12 @@ const BlogPostDetail: React.FC<BlogPostDetailProps> = ({
                 <h3 className="text-lg font-semibold mb-4 text-foreground flex items-center">
                   <FaListUl className="mr-2" /> Table of Contents
                 </h3>
-                <nav className="space-y-2">
+                <nav aria-label="Table of contents" className="space-y-2">
                   <button
                     onClick={() => scrollToSection("overview")}
                     className={`block w-full text-left px-3 py-2 rounded-md text-sm transition-all duration-200 ${
                       activeSection === "overview"
-                        ? "bg-red-ink text-accent font-medium"
+                        ? "bg-red-ink text-bone font-medium"
                         : "text-foreground-muted hover:bg-bone-raised"
                     }`}
                   >
@@ -210,7 +210,7 @@ const BlogPostDetail: React.FC<BlogPostDetailProps> = ({
                       onClick={() => scrollToSection(section.id)}
                       className={`block w-full text-left px-3 py-2 rounded-md text-sm transition-all duration-200 ${
                         activeSection === section.id
-                          ? "bg-red-ink text-accent font-medium"
+                          ? "bg-red-ink text-bone font-medium"
                           : "text-foreground-muted hover:bg-bone-raised"
                       }`}
                     >
@@ -258,7 +258,7 @@ const BlogPostDetail: React.FC<BlogPostDetailProps> = ({
                 <div className="flex flex-wrap gap-2">
                   {post.tags.map((tag) => (
                     <Link key={tag} href={`/blog/tag/${tag.toLowerCase()}`}>
-                      <span className="inline-flex items-center text-xs font-medium px-2.5 py-0.5 rounded-full bg-red-ink text-accent">
+                      <span className="inline-flex items-center text-xs font-medium px-2.5 py-0.5 rounded-full bg-red-ink text-bone">
                         {tag}
                       </span>
                     </Link>

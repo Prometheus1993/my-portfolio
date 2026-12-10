@@ -31,7 +31,7 @@ const Footer = () => {
           <HudReadout label="STATUS" value="OPERATIONAL" />
         </div>
 
-        <nav className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.15em]">
+        <nav aria-label="Contact links" className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.15em]">
           {links.map((l) => (
             <a
               key={l.label}

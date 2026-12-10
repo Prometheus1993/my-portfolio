@@ -5,7 +5,6 @@ import "../globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollToTop from "@/components/ui/ScrollToTop";
-import ChatAssistant from "@/components/ui/ChatAssistant";
 import MotionProvider from "@/components/providers/MotionProvider";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import DitherBackground from "@/components/yorha/DitherBackground";
@@ -14,7 +13,6 @@ import ScanlineOverlay from "@/components/yorha/ScanlineOverlay";
 import BootSequence from "@/components/yorha/BootSequence";
 import { CommandPaletteProvider } from "@/components/yorha/CommandPaletteContext";
 import CommandPalette from "@/components/yorha/CommandPalette";
-import { ChatProvider } from "@/components/chat/ChatContext";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -60,18 +58,15 @@ export default function RootLayout({
       <body className="flex flex-col min-h-screen bg-background text-foreground antialiased">
         <DitherBackground />
         <CommandPaletteProvider>
-          <ChatProvider>
-            <SmoothScroll>
-              <MotionProvider>
-                <Navbar />
-                <main className="flex-grow">{children}</main>
-                <Footer />
-                <ScrollToTop />
-                <ChatAssistant />
-              </MotionProvider>
-            </SmoothScroll>
-            <CommandPalette />
-          </ChatProvider>
+          <SmoothScroll>
+            <MotionProvider>
+              <Navbar />
+              <main className="flex-grow">{children}</main>
+              <Footer />
+              <ScrollToTop />
+            </MotionProvider>
+          </SmoothScroll>
+          <CommandPalette />
         </CommandPaletteProvider>
         <GrainLayer />
         <ScanlineOverlay />

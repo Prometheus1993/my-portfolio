@@ -11,11 +11,10 @@ import { getAllCaseStudies } from "@/work/case-studies";
 const ext = (url: string) => (url.startsWith("http") ? url : `https://${url}`);
 
 const NAV = [
-  { href: "/#work", label: "Work", hint: "Selected case studies" },
-  { href: "/#capabilities", label: "Capabilities", hint: "Stack and skills" },
-  { href: "/#about", label: "About", hint: "Background" },
-  { href: "/#ask", label: "Ask", hint: "Chat with the assistant" },
-  { href: "/#contact", label: "Contact", hint: "Get in touch" },
+  { href: "/archive#work", label: "Work", hint: "Selected case studies" },
+  { href: "/archive#capabilities", label: "Capabilities", hint: "Stack and skills" },
+  { href: "/archive#about", label: "About", hint: "Background" },
+  { href: "/archive#contact", label: "Contact", hint: "Get in touch" },
   { href: "/blog", label: "Blog", hint: "Writing and devlog" },
 ];
 

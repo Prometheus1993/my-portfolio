@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { m } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 
 interface FadeInProps {
   children: React.ReactNode;
@@ -18,14 +18,15 @@ const FadeIn: React.FC<FadeInProps> = ({
   duration = 0.5,
   className = '',
 }) => {
+  const reducedMotion = useReducedMotion();
   // Simple fade-in animation without scroll detection
   return (
     <m.div
-      initial={{ opacity: 0 }}
+      initial={reducedMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{
-        duration: duration,
-        delay: delay,
+        duration: reducedMotion ? 0 : duration,
+        delay: reducedMotion ? 0 : delay,
         ease: 'easeOut'
       }}
       className={className}

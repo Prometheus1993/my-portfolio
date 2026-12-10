@@ -7,7 +7,7 @@ export const RING = { x: 54, y: 87, w: 8002, h: 9027 };
 // The ring is fitted into the layer minus the widget column (left), the taskbar (bottom) and the 0.5rem layer bleed.
 // Layer coordinates: the layer is `-inset-2` (0.5rem) around the viewport.
 export const REGION_CSS = {
-  left: "calc(0.5rem + max(22rem, min(26rem, 34vw)))",
+  left: "calc(0.5rem + var(--wos-map-column, max(22rem, min(26rem, 34vw))))",
   top: "0.5rem",
   right: "0.5rem",
   bottom: "3.5rem",
@@ -15,7 +15,7 @@ export const REGION_CSS = {
 
 /** Same region as REGION_CSS in layer pixels, and the "meet" fit of RING into it. */
 export function ringFrame(cw: number, ch: number, vw: number, rem: number) {
-  const left = 0.5 * rem + Math.max(22 * rem, Math.min(26 * rem, 0.34 * vw));
+  const left = 0.5 * rem + (vw < 1024 ? 0 : Math.max(22 * rem, Math.min(26 * rem, 0.34 * vw)));
   const top = 0.5 * rem;
   const rw = cw - 0.5 * rem - left;
   const rh = ch - 3.5 * rem - top;

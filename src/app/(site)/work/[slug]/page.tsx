@@ -32,7 +32,7 @@ export default async function WorkDetailPage({ params }: Props) {
     <div className="pt-10 md:pt-14">
       <div className="mx-auto max-w-3xl px-6 md:px-10">
         <Link
-          href="/#work"
+          href="/archive#work"
           className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-foreground-muted transition-colors hover:text-foreground"
         >
           <span aria-hidden>←</span> Back to work

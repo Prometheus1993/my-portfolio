@@ -1,19 +1,20 @@
 "use client";
 
 import { AnimatePresence } from "framer-motion";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import "./workspace.css";
 import AboutContent from "./AboutContent";
 import ContactContent from "./Contact";
 import Desktop from "./Desktop";
-import Printer from "./Printer";
 import { APPS, type AppId } from "./apps";
 import MapLayer from "./MapLayer";
+import MapLandmarks from "./MapLandmarks";
 import { MotionProvider } from "./MotionContext";
-import Image from "next/image";
-import SitesContent, { SOLACE_STACK } from "./Sites";
+import SitesContent from "./Sites";
+import SolaceContent from "./Solace";
 import Taskbar from "./Taskbar";
 import Window from "./Window";
+import ArrowIcon from "./ArrowIcon";
 
 interface WinState {
   minimized: boolean;
@@ -21,42 +22,32 @@ interface WinState {
   offset: number;
 }
 
-function SolaceContent() {
-  return (
-    <div className="space-y-4">
-      <div>
-        <h2 className="text-2xl font-semibold tracking-tight">Solace</h2>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--wos-ink)]">
-          A local-first personal OS. Training, study and reading are tracked from one SQLite file.
-        </p>
-      </div>
-      <Image
-        src="/sites/solace-desk-print.webp"
-        alt="Solace desk with hologram, bookcase and terminal"
-        width={1024}
-        height={708}
-        sizes="22rem"
-        className="w-full rounded-xl border border-white/10"
-      />
-      <ul className="flex flex-wrap gap-2" aria-label="Stack">
-        {SOLACE_STACK.map((s) => (
-          <li key={s} className="wos-mono rounded-full border border-white/10 px-2.5 py-1 text-[13px] text-[var(--wos-mute)]">
-            {s}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+const WIDTH: Record<AppId, string> = {
+  solace: "w-[36rem]",
+  sites: "w-[min(760px,52vw)] 2xl:w-[min(960px,58vw)]",
+  about: "w-[34rem]",
+  contact: "w-[24rem]",
+};
 
-export default function Workspace({ backdrop }: { backdrop: ReactNode }) {
-  const [wins, setWins] = useState<Partial<Record<AppId, WinState>>>({ solace: { minimized: false, z: 10, offset: 0 } });
-  const [focusedId, setFocusedId] = useState<AppId | null>("solace");
+const narrowQuery = "(max-width: 1023px)";
+const subscribeNarrow = (notify: () => void) => {
+  const media = window.matchMedia(narrowQuery);
+  media.addEventListener("change", notify);
+  return () => media.removeEventListener("change", notify);
+};
+const readNarrow = () => window.matchMedia(narrowQuery).matches;
+
+export default function Workspace({ backdrop, startInMap }: { backdrop: ReactNode; startInMap: boolean }) {
+  const [wins, setWins] = useState<Partial<Record<AppId, WinState>>>({ solace: { minimized: startInMap, z: 10, offset: 0 } });
+  const [focusedId, setFocusedId] = useState<AppId | null>(startInMap ? null : "solace");
   const zRef = useRef(10);
-  const deskRef = useRef<HTMLDivElement>(null);
+  const deskRef = useRef<HTMLElement>(null);
   const iconRefs = useRef<Partial<Record<AppId, HTMLButtonElement | null>>>({});
   const [anchors, setAnchors] = useState<Partial<Record<AppId, number>>>({});
   const [boot, setBoot] = useState<AppId[]>(["solace"]);
+  const [mobileMap, setMobileMap] = useState(startInMap);
+  const [aboutView, setAboutView] = useState<"profile" | "experience">("profile");
+  const narrow = useSyncExternalStore(subscribeNarrow, readNarrow, () => true);
 
   useEffect(() => {
     const prev = document.documentElement.style.overflow;
@@ -119,59 +110,84 @@ export default function Workspace({ backdrop }: { backdrop: ReactNode }) {
   const toggle = useCallback(
     (id: AppId) => {
       const w = wins[id];
-      if (!w || w.minimized) open(id);
+      if (!w || w.minimized || (narrow && boot.includes(id))) open(id);
       else if (focusedId === id) minimize(id);
       else focus(id);
     },
-    [wins, focusedId, open, minimize, focus],
+    [wins, focusedId, open, minimize, focus, narrow, boot],
   );
 
-  const openIds = Object.keys(wins) as AppId[];
+  const openIds = (Object.keys(wins) as AppId[]).filter((id) => !narrow || !boot.includes(id));
+  const visibleFocus = focusedId && openIds.includes(focusedId) ? focusedId : null;
 
   return (
     <MotionProvider>
-    <div className="wos fixed inset-0 z-[9999] h-[100svh] h-[100dvh] overflow-clip bg-[#10141a]">
-      <div aria-hidden="true" className="absolute inset-0">
-        <MapLayer>{backdrop}</MapLayer>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.55)_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(16,20,26,0.72)_0%,rgba(16,20,26,0.5)_26%,transparent_52%)]" />
+    <div data-mobile-map={mobileMap} className="wos fixed inset-0 z-[9999] h-[100svh] h-[100dvh] overflow-clip">
+      <div className="wos-map-plane">
+        <div aria-hidden="true" className="absolute inset-0">
+          <MapLayer>{backdrop}</MapLayer>
+          <div className="wos-map-shade" />
+        </div>
+        <MapLandmarks />
       </div>
 
-      <div ref={deskRef} className="absolute inset-x-0 top-0 bottom-12">
-        <Desktop onOpen={open} />
+      <header className="wos-masthead">
+        <button type="button" className="wos-wordmark" title="Back to workspace" onClick={() => {
+          setMobileMap(false);
+          setWins((current) => Object.fromEntries(Object.entries(current).map(([id, win]) => [id, { ...win, minimized: true }])));
+          setFocusedId(null);
+        }}>j<span>/</span>ob.</button>
+        <p className="wos-masthead-location">A personal workspace<span>Antwerp, BE</span></p>
+        <button type="button" className="wos-contact-action" onClick={() => open("contact")}>Let’s talk <ArrowIcon diagonal size={16} /></button>
+      </header>
+
+      <main ref={deskRef} className="wos-desktop pointer-events-none absolute inset-x-0 top-0 bottom-12">
+        <div className="wos-profile-container pointer-events-auto">
+          <Desktop
+            mobileMap={mobileMap}
+            onToggleMap={() => {
+              setMobileMap((shown) => !shown);
+              setWins((current) => Object.fromEntries(Object.entries(current).map(([id, win]) => [id, { ...win, minimized: true }])));
+              setFocusedId(null);
+            }}
+            onOpenProjects={() => open("sites")}
+            onOpenExperience={() => { setAboutView("experience"); open("about"); }}
+            onOpenSolace={() => open("solace")}
+          />
+        </div>
         <AnimatePresence>
-          {APPS.filter((a) => wins[a.id] && !wins[a.id]!.minimized).map((a) => (
+          {APPS.filter((a) => openIds.includes(a.id) && !wins[a.id]!.minimized).map((a) => (
             <Window
               key={a.id}
               title={a.label}
+              path={a.path}
               z={wins[a.id]!.z}
               focused={focusedId === a.id}
               bounds={deskRef}
               anchorX={anchors[a.id] ?? null}
               entrance={!boot.includes(a.id)}
               dock={boot.includes(a.id)}
+              width={WIDTH[a.id]}
               offset={wins[a.id]!.offset}
               onFocus={() => focus(a.id)}
               onClose={() => close(a.id)}
               onMinimize={() => minimize(a.id)}
             >
               {a.id === "solace" ? (
-                <SolaceContent />
+                <SolaceContent preview={boot.includes(a.id)} onExplore={() => open("solace")} />
               ) : a.id === "sites" ? (
-                <SitesContent />
+                <SitesContent onOpenSolace={() => open("solace")} />
               ) : a.id === "about" ? (
-                <AboutContent />
-              ) : a.id === "workshop" ? (
-                <Printer />
+                <AboutContent view={aboutView} onViewChange={setAboutView} />
               ) : (
                 <ContactContent />
               )}
             </Window>
           ))}
         </AnimatePresence>
-      </div>
+      </main>
 
-      <Taskbar openIds={openIds} focusedId={focusedId} onToggle={toggle} onOpenContact={() => open("contact")} iconRefs={iconRefs} />
+      <Taskbar openIds={openIds} focusedId={visibleFocus} onToggle={toggle} iconRefs={iconRefs} />
     </div>
     </MotionProvider>
   );

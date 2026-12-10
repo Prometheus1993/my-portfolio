@@ -1,91 +1,771 @@
 .wos {
-  --wos-accent: #f2a65a;
-  --wos-accent-soft: rgba(242, 166, 90, 0.35);
-  --wos-ink: #ece8e1;
-  --wos-mute: #9a968f;
-  --wos-steel: #6f8fae;
+  --wos-accent: #e0b07c;
+  --wos-accent-soft: rgb(224 176 124 / 22%);
+  --wos-ink: #f1eee7;
+  --wos-mute: #a8afb6;
+  --wos-steel: #bac9d4;
+  --wos-docker-front: #182e3a;
+  --wos-docker-end: #132733;
+  --wos-docker-top: #254654;
+  --wos-docker-edge: #557b8b;
+  --wos-docker-road: #5a6170;
+  --wos-docker-light: #7babbc;
+  --wos-docker-mark: #b3cdd5;
+  --wos-docker-glow: rgb(97 157 180 / 20%);
+  --wos-docker-copy: #c5d0d8;
+  --wos-line: rgb(227 233 239 / 18%);
+  --wos-window-surface: #292e30;
+  --wos-window-ink: #e9e5dc;
+  --wos-window-muted: #b9c0c2;
+  background: #10141a;
+  color: var(--wos-ink);
+  color-scheme: dark;
   font-family: var(--font-wos-sans), system-ui, sans-serif;
+  scrollbar-color: #687681 transparent;
+}
+.wos-mono { font-family: var(--font-wos-mono), ui-monospace, monospace; }
+.wos ::selection { background: var(--wos-accent-soft); color: var(--wos-ink); }
+.wos :is(button, a, summary):focus-visible { outline: 2px solid var(--wos-accent); outline-offset: 4px; }
+.wos :is(button, a) { -webkit-tap-highlight-color: transparent; }
+.wos button { cursor: pointer; }
+.wos-map-plane {
+  position: absolute;
+  inset: 0;
+  transform-origin: 66% 59%;
+  transform: translate(-4%, -1%) scale(1.08);
+  pointer-events: none;
+}
+.wos-map-image { filter: none; }
+.wos-map-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #10141a 1%, rgb(16 20 26 / 86%) 22%, rgb(16 20 26 / 25%) 45%, transparent 68%); }
+.wos-masthead { position: absolute; z-index: 4; top: 0; inset-inline: 0; height: 82px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(24px, 3.5vw, 56px); pointer-events: none; }
+.wos-masthead > * { pointer-events: auto; }
+.wos-wordmark { display: flex; align-items: baseline; font-size: 27px; font-weight: 600; letter-spacing: -0.04em; }
+.wos-wordmark span { margin-inline: 2px; color: var(--wos-accent); font-weight: 400; }
+.wos-masthead-location { display: flex; align-items: center; gap: 24px; font-size: 11px; color: var(--wos-mute); }
+.wos-masthead-location span { padding-left: 24px; border-left: 1px solid var(--wos-line); color: var(--wos-ink); }
+.wos-contact-action { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; font-size: 13px; }
+.wos-contact-action svg { color: var(--wos-accent); }
+.wos-desktop { bottom: 98px; }
+.wos-profile-container { width: fit-content; height: 100%; }
+.wos-profile { position: relative; display: grid; align-content: start; width: min(29rem, 39vw); min-width: 22rem; height: 100%; padding: 108px 32px 48px clamp(24px, 3.5vw, 56px); overflow-y: auto; scrollbar-width: none; }
+.wos-profile::-webkit-scrollbar { display: none; }
+.wos-profile-name { display: flex; flex-direction: column; width: fit-content; font-family: var(--font-wos-display), sans-serif; font-size: clamp(4.5rem, 6.8vw, 6rem); line-height: 1.02; font-weight: 400; letter-spacing: -0.035em; }
+.wos-profile-name > span { display: block; }
+.wos-profile-name > span:last-child { color: #c9c6bf; }
+.wos-name-period { color: var(--wos-accent); }
+.wos-profile-intro { margin-top: 24px; font-size: clamp(18px, 1.65vw, 23px); line-height: 1.4; letter-spacing: -0.025em; }
+.wos-profile-bio { margin-top: 14px; font-size: 12px; line-height: 1.7; color: var(--wos-mute); }
+.wos-profile-actions { display: flex; gap: 26px; margin-top: 22px; }
+.wos-profile-actions button { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding-block: 9px; border-bottom: 1px solid rgb(224 176 124 / 55%); font-size: 13px; }
+.wos-profile-actions button:first-child { color: var(--wos-accent); }
+.wos-profile-actions svg { width: 16px; transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+.wos-profile-status { position: relative; margin-top: 26px; padding-left: 14px; font-size: 11px; line-height: 1.8; color: #c2c7cc; }
+.wos-profile-status > span:first-child { position: absolute; top: 7px; left: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--wos-accent); }
+.wos-status-date { color: var(--wos-mute); }
+.wos-map-action { display: flex; justify-self: start; align-items: center; gap: 9px; min-height: 44px; margin-top: 22px; font-size: 11px; color: var(--wos-mute); }
+.wos-map-action > svg:first-child { color: var(--wos-accent); }
+.wos-map-action > svg:last-child { margin-left: 8px; }
+.wos-profile-activity { width: min(100%, 320px); margin-top: 10px; }
+.wos-profile-activity > summary { display: flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; font-size: 11px; color: var(--wos-mute); cursor: pointer; list-style: none; }
+.wos-profile-activity > summary::-webkit-details-marker { display: none; }
+.wos-profile-activity section { margin-top: 8px; }
+.wos-profile-activity[open] { padding-bottom: 24px; }
+.wos-mobile-project { display: none; }
+.wos-glass { background: #1c232c; border: 1px solid rgb(235 239 245 / 14%); box-shadow: 0 12px 32px -10px rgb(0 0 0 / 35%); }
+.wos-window.wos-glass {
+  --wos-ink: var(--wos-window-ink);
+  --wos-mute: var(--wos-window-muted);
+  --wos-steel: var(--wos-window-muted);
+  --wos-docker-copy: var(--wos-window-muted);
   color: var(--wos-ink);
+  background: var(--wos-window-surface);
+  border: 1px solid #666f70;
+  border-radius: 12px;
+  box-shadow: 0 24px 64px -24px rgb(0 0 0 / 60%);
+  scrollbar-color: #7a8588 transparent;
+}
+.wos-window.wos-win-idle { background: #23282a; border-color: #4b5254; }
+.wos-window-titlebar { min-height: 38px; padding: 4px 8px 4px 18px; border-bottom: 1px solid var(--wos-line); background: #1f2426; }
+.wos-window-titlebar > span { font-size: 10px; letter-spacing: 0.03em; }
+.wos-win-titlebar-focused { background: #252a2c; }
+.wos-window-titlebar button { width: 28px; height: 28px; border-radius: 4px; }
+.wos-window-content { padding: 28px; scrollbar-width: thin; }
+.wos-window-content > div > header h2, .wos-project-title { font-family: var(--font-wos-display), sans-serif; font-size: 44px; font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; }
+.wos-window-boot { top: 15%; right: clamp(24px, 3.5vw, 56px); width: clamp(26rem, 38vw, 35rem); max-width: calc(100% - 3rem); max-height: 80%; }
+.wos-window-boot > .wos-window-content { padding: 24px; }
+.wos-project-folio { display: flex; flex-direction: column; gap: 18px; }
+.wos-folio-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.wos-folio-heading h2 { font-family: var(--font-wos-display), sans-serif; font-size: 54px; font-weight: 400; line-height: 1; letter-spacing: -0.025em; }
+.wos-folio-heading p { font-size: 12px; line-height: 1.5; text-align: right; }
+.wos-folio-image { width: 100%; overflow: hidden; aspect-ratio: 16 / 9; background: #182230; border-radius: 3px; }
+.wos-folio-image > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wos-folio-caption { display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; font-size: 10px; line-height: 1.6; color: var(--wos-mute); }
+.wos-folio-caption span { color: var(--wos-ink); }
+.wos-folio-footer { padding-top: 4px; }
+.wos-folio-open { display: inline-flex; align-items: center; justify-content: space-between; gap: 36px; min-height: 42px; padding: 0 16px; background: #d4c3aa; color: #242b2e; font-size: 12px; border-radius: 4px; }
+.wos-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--wos-line); border-radius: 4px; color: var(--wos-ink); font-size: 13px; transition: background-color 160ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.wos-window .wos-btn-accent { background: #d4c3aa; color: #242b2e; border-color: #d4c3aa; font-weight: 500; }
+.wos-btn:active, .wos-folio-open:active { transform: scale(0.98); }
+.wos-text-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 12px; text-decoration: underline; text-decoration-color: var(--wos-line); text-underline-offset: 4px; }
+.wos-view-switch { display: flex; gap: 24px; border-bottom: 1px solid var(--wos-line); }
+.wos-view-switch button { min-height: 44px; padding: 8px 0; font-size: 12px; color: var(--wos-mute); border-bottom: 2px solid transparent; }
+.wos-view-switch button[aria-pressed="true"] { color: var(--wos-ink); border-color: var(--wos-ink); }
+.wos-experience h2 { font-family: var(--font-wos-display), sans-serif; font-size: 36px; font-weight: 400; line-height: 1.1; }
+.wos-experience-area { border-bottom: 1px solid var(--wos-line); }
+.wos-experience-area summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; gap: 16px; padding: 16px 0; font-size: 15px; font-weight: 500; cursor: pointer; list-style: none; }
+.wos-experience-area summary::-webkit-details-marker { display: none; }
+.wos-experience-area[open] summary svg { transform: rotate(180deg); }
+.wos-maximize { display: grid; }
+.wos-resize-grip { display: block; }
+.wos-taskbar { position: absolute; inset-inline: auto; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; width: max-content; height: 64px; padding: 6px; border-radius: 14px; }
+.wos-taskbar.wos-glass { background: rgb(24 30 38 / 95%); border: 1px solid rgb(235 239 245 / 14%); backdrop-filter: blur(16px); }
+.wos-taskbar-apps { display: flex; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.wos-taskbar-item { position: relative; display: flex; min-width: 0; }
+.wos-taskbar-app { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 78px; padding: 5px 10px; border-radius: 8px; font-size: 10px; line-height: 1.3; color: #bbc1c9; transition: background-color 150ms ease, color 150ms ease; }
+.wos-taskbar-app > svg { width: 20px; height: 20px; flex-shrink: 0; }
+.wos-taskbar-app[aria-pressed="true"] { background: #d4c3aa; color: #242b2e; }
+.wos-taskbar-indicator { position: absolute; bottom: -3px; left: calc(50% - 2px); width: 4px; height: 2px; border-radius: 1px; background: #e0b07c; }
+.wos-taskbar-controls { position: absolute; left: calc(100% + 24px); bottom: 12px; display: flex; align-items: center; gap: 8px; width: max-content; }
+.wos-taskbar-pause { width: 30px; height: 30px; }
+.wos-taskbar-controls time { font-size: 11px; }
+.wos .wos-tb:focus-visible { outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) {
+  .wos-profile-actions button:hover svg { transform: translateX(4px); }
+  .wos-contact-action:hover, .wos-map-action:hover, .wos-profile-activity > summary:hover { color: var(--wos-ink); }
+  .wos-folio-open:hover { background: #e3d3bb; }
+  .wos-contact-email a:hover { color: var(--wos-accent); }
+  .wos-window .wos-btn:hover { background: rgb(243 239 231 / 8%); }
+  .wos-window .wos-btn-accent:hover { background: #e3d3bb; }
+  .wos-taskbar-app:hover { background: rgb(255 255 255 / 8%); color: #f1eee7; }
+  .wos-taskbar-app[aria-pressed="true"]:hover { background: #e3d3bb; color: #242b2e; }
+  .wos-experience-area summary:hover { color: var(--wos-accent); }
 }
 
-.wos-mono {
-  font-family: var(--font-wos-mono), ui-monospace, monospace;
+.wos-landmarks {
+  position: absolute;
+  inset: -0.5rem;
+  z-index: 1;
+  pointer-events: none;
 }
 
-.wos-glass {
-  background: rgba(16, 22, 30, 0.74);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(22px) saturate(140%);
-  box-shadow:
-    0 20px 50px -20px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
+.wos-landmark-region { position: absolute; }
 
-.wos-glass.wos-win-focused {
-  border-color: rgba(255, 255, 255, 0.2);
-  box-shadow:
-    0 36px 80px -16px rgba(0, 0, 0, 0.9),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
-}
-.wos-win-titlebar-focused {
-  background-color: #1b2430;
-}
-.wos-glass.wos-win-idle {
-  box-shadow:
-    0 10px 24px -14px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
-
-.wos ::selection {
-  background: var(--wos-accent-soft);
-  color: var(--wos-ink);
-}
-
-.wos :is(button, a):focus-visible {
-  outline: 2px solid var(--wos-accent);
-  outline-offset: 2px;
-}
-
-.wos-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.45rem 0.8rem;
-  font-size: 0.875rem;
-  border-radius: 0.6rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  transition: background 0.15s, border-color 0.15s;
-}
-.wos-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-.wos-btn-primary {
+.wos-landmark-trigger {
+  position: absolute;
+  width: 10rem;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
   background: transparent;
+  pointer-events: none;
+  cursor: pointer;
+  transform: translateX(-50%);
+  border-radius: 0;
+}
+
+.wos-landmark-caption {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 0.35rem);
+  transform: translateX(-50%);
+  padding: 0.1rem 0.25rem;
+  color: #cddbe2;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #10141a, 0 0 8px #10141a;
+  pointer-events: auto;
+}
+
+.wos-landmark-tech-name {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.35rem);
+  transform: translateX(-50%);
   color: var(--wos-ink);
+  font-size: 0.75rem;
   font-weight: 600;
-  padding: 0.6rem 1rem;
-  border-color: rgba(236, 232, 225, 0.45);
-}
-.wos-btn-primary:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(236, 232, 225, 0.8);
+  line-height: 1.4;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #10141a, 0 0 8px #10141a;
+  opacity: 0;
+  pointer-events: none;
 }
 
-.wos-btn-accent {
-  background: var(--wos-accent);
-  color: #1a1206;
-  border-color: transparent;
-  font-weight: 600;
-  box-shadow: 0 0 22px -4px var(--wos-accent-soft);
-}
-.wos-btn-accent:hover {
-  background: #f7b878;
+.wos-landmark-trigger:is(:hover, :focus-visible, [aria-expanded="true"]) .wos-landmark-tech-name {
+  opacity: 1;
 }
 
-.wos .wos-tb:focus-visible {
-  outline-offset: -2px;
+.wos-docker-containers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 5px var(--wos-docker-glow));
+  transition: filter 180ms ease-out;
+}
+
+.wos-harbor-yard {
+  fill: rgb(31 60 74 / 50%);
+  stroke: var(--wos-docker-edge);
+  stroke-width: 0.6px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: all;
+}
+.wos-harbor-lanes {
+  stroke: var(--wos-docker-edge);
+  stroke-opacity: 0.45;
+  stroke-width: 0.6px;
+  vector-effect: non-scaling-stroke;
+}
+
+.wos-campus-landmark { min-width: 44px; min-height: 44px; pointer-events: auto; }
+.wos-campus-art {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  filter: brightness(0.88);
+}
+.wos-campus-landmark:is(:hover, :focus-visible, [aria-expanded="true"]) .wos-campus-art { filter: brightness(1.04); }
+
+.wos-commit-boats {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.wos-commit-wake { fill: none; stroke: #7babbc; stroke-width: 10; stroke-opacity: 0.45; stroke-linecap: round; }
+.wos-commit-hull { fill: #132733; stroke: #b3cdd5; stroke-width: 9; stroke-linejoin: round; }
+.wos-commit-cabin { fill: #d4c3aa; }
+
+.wos-landmark-trigger:is(:hover, :focus-visible, [aria-expanded="true"]) .wos-docker-containers {
+  filter: brightness(1.35) drop-shadow(0 2px 8px rgba(97, 157, 180, 0.4));
+}
+
+.wos-docker-signal {
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  width: clamp(64px, 36%, 124px);
+  aspect-ratio: 1.5;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.wos-docker-emblem {
+  position: absolute;
+  inset: 0;
+  color: #86a7b8;
+  opacity: 0.38;
+  transform: translateY(0);
+  pointer-events: none;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), color 300ms ease-out, opacity 300ms ease-out;
+}
+
+.wos-docker-mark {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: url("/map/docker-logo.svg") center / contain no-repeat;
+}
+
+.wos-docker-cloud {
+  position: absolute;
+  inset: -35% -45%;
+  background:
+    radial-gradient(ellipse at 28% 64%, rgb(202 232 249 / 55%), transparent 41%),
+    radial-gradient(ellipse at 55% 40%, rgb(159 212 246 / 48%), transparent 44%),
+    radial-gradient(ellipse at 78% 65%, rgb(36 150 237 / 40%), transparent 38%);
+  filter: blur(3px);
+  opacity: 0;
+  transform: translateY(5px) scale(0.7);
+  transition: opacity 360ms ease-out, transform 440ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wos-docker-shadow {
+  position: absolute;
+  left: 8%;
+  top: 105%;
+  width: 84%;
+  height: 14%;
+  border-radius: 50%;
+  background: #000;
+  filter: blur(4px);
+  opacity: 0.28;
+  pointer-events: none;
+  transition: opacity 360ms ease-out, transform 360ms ease-out;
+}
+
+.wos-landmark-trigger:is(:hover, :focus-visible, [aria-expanded="true"]) .wos-docker-emblem {
+  color: #2496ed;
+  opacity: 0.85;
+  transform: translateY(-8px);
+}
+
+.wos-landmark-trigger:is(:hover, :focus-visible, [aria-expanded="true"]) .wos-docker-cloud {
+  opacity: 0.65;
+  transform: translateY(0) scale(1.1);
+}
+
+.wos-landmark-trigger:is(:hover, :focus-visible, [aria-expanded="true"]) .wos-docker-shadow {
+  opacity: 0.18;
+  transform: scaleX(1.15);
+}
+
+.wos-landmark-trigger[data-motion-paused="true"] :is(.wos-docker-emblem, .wos-docker-cloud, .wos-docker-shadow) {
+  transition: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wos-landmark-trigger :is(.wos-docker-emblem, .wos-docker-cloud, .wos-docker-shadow) {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+.wos-git-station {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgb(97 218 251 / 12%));
+}
+
+.wos-station-yard { pointer-events: all; }
+.wos-station-static-train { display: none; }
+
+.wos-station-route-light {
+  stroke-dashoffset: 1;
+  opacity: 0.7;
+  transition: stroke-dashoffset 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wos-station-platform-light,
+.wos-station-facade-light,
+.wos-station-junction { transition: stroke 260ms ease-out; }
+
+.wos-git-signal {
+  position: absolute;
+  left: 46.7%;
+  top: 8%;
+  width: clamp(36px, 97.5%, 72px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+}
+
+.wos-git-emblem {
+  position: absolute;
+  inset: 0;
+  color: #86a7b8;
+  opacity: 0.38;
+  pointer-events: none;
+  transform: translateY(0);
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), color 300ms ease-out, opacity 300ms ease-out;
+}
+
+.wos-git-mark {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: url("/map/git-logo.svg") center / contain no-repeat;
+}
+
+.wos-git-shadow {
+  position: absolute;
+  left: 15%;
+  top: 105%;
+  width: 70%;
+  height: 10%;
+  background: #000;
+  border-radius: 50%;
+  filter: blur(4px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.wos-git-landmark:is(:hover, :focus-visible, [aria-expanded="true"]) .wos-git-emblem {
+  color: #f05032;
+  opacity: 0.85;
+  transform: translateY(-8px);
+}
+
+.wos-git-landmark:is(:hover, :focus-visible, [aria-expanded="true"]) .wos-station-route-light {
+  stroke-dashoffset: 0;
+}
+
+.wos-git-landmark:is(:hover, :focus-visible, [aria-expanded="true"]) :is(.wos-station-platform-light, .wos-station-facade-light, .wos-station-junction) {
+  stroke: #f6a18f;
+}
+
+.wos-git-landmark[data-motion-paused="true"] :is(.wos-git-emblem, .wos-station-route-light, .wos-station-platform-light, .wos-station-facade-light, .wos-station-junction) {
+  transition: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wos-git-landmark :is(.wos-git-emblem, .wos-station-route-light, .wos-station-platform-light, .wos-station-facade-light, .wos-station-junction) {
+    transition: none;
+    transform: none !important;
+  }
+  .wos-station-trains { display: none; }
+  .wos-station-static-train { display: inline; }
+}
+
+
+.wos-react-heat-plant {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgb(97 218 251 / 12%));
+}
+
+.wos-heat-plant-yard { pointer-events: all; }
+.wos-heat-flow {
+  stroke-dashoffset: 1;
+  opacity: 0.75;
+  transition: stroke-dashoffset 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wos-heat-core { transition: stroke 260ms ease-out; }
+
+.wos-react-signal {
+  position: absolute;
+  left: 57%;
+  top: 15%;
+  width: clamp(48px, 120%, 96px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+}
+
+.wos-react-emblem {
+  position: absolute;
+  inset: 0;
+  color: #86a7b8;
+  opacity: 0.38;
+  pointer-events: none;
+  transform: translateY(0);
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), color 300ms ease-out, opacity 300ms ease-out;
+}
+
+.wos-react-mark {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: url("/map/react-logo.svg") center / contain no-repeat;
+}
+
+.wos-react-shadow {
+  position: absolute;
+  left: 15%;
+  top: 105%;
+  width: 70%;
+  height: 10%;
+  background: #000;
+  border-radius: 50%;
+  filter: blur(4px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+
+.wos-react-landmark:is(:hover, :focus-visible, [aria-expanded="true"]) .wos-react-emblem {
+  color: #61dafb;
+  opacity: 0.85;
+  transform: translateY(-8px);
+}
+.wos-react-landmark:is(:hover, :focus-visible, [aria-expanded="true"]) .wos-heat-flow { stroke-dashoffset: 0; }
+.wos-react-landmark:is(:hover, :focus-visible, [aria-expanded="true"]) .wos-heat-core { stroke: #a3edff; }
+
+.wos-react-landmark[data-motion-paused="true"] :is(.wos-react-emblem, .wos-heat-flow, .wos-heat-core) {
+  transition: none;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wos-react-landmark :is(.wos-react-emblem, .wos-heat-flow, .wos-heat-core) {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+
+.wos-mas-museum {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgb(203 176 143 / 12%));
+}
+.wos-mas-yard { pointer-events: all; }
+.wos-mas-gallery { transition: fill 220ms ease-out; }
+
+.wos-database-signal {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: clamp(30px, 120%, 54px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+}
+
+.wos-database-emblem {
+  position: absolute;
+  inset: 0;
+  color: #86a7b8;
+  opacity: 0.38;
+  pointer-events: none;
+  transform: translateY(0);
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), color 300ms ease-out, opacity 300ms ease-out;
+}
+
+.wos-database-mark {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: url("/map/database-icon.svg") center / contain no-repeat;
+}
+
+.wos-database-shadow {
+  position: absolute;
+  left: 15%;
+  top: 105%;
+  width: 70%;
+  height: 10%;
+  background: #000;
+  border-radius: 50%;
+  filter: blur(4px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+
+.wos-database-landmark:is(:hover, :focus-visible, [aria-expanded="true"]) .wos-database-emblem {
+  color: #d8b284;
+  opacity: 0.85;
+  transform: translateY(-8px);
+}
+.wos-database-landmark:is(:hover, :focus-visible, [aria-expanded="true"]) .wos-mas-gallery { fill: #e7c79b; }
+.wos-database-landmark[data-motion-paused="true"] :is(.wos-database-emblem, .wos-mas-gallery) {
+  transition: none;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wos-database-landmark :is(.wos-database-emblem, .wos-mas-gallery) {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+
+.wos-port-house {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgb(148 197 179 / 12%));
+}
+.wos-port-house-yard { pointer-events: all; }
+.wos-backend-facet { transition: fill 220ms ease-out; }
+.wos-backend-light { transition: stroke 220ms ease-out; }
+
+.wos-backend-signal {
+  position: absolute;
+  left: 52%;
+  top: 20%;
+  width: clamp(33px, 90%, 60px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+}
+
+.wos-backend-emblem {
+  position: absolute;
+  inset: 0;
+  color: #86a7b8;
+  opacity: 0.38;
+  pointer-events: none;
+  transform: translateY(0);
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), color 300ms ease-out, opacity 300ms ease-out;
+}
+
+.wos-backend-mark {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: url("/map/backend-icon.svg") center / contain no-repeat;
+}
+
+.wos-backend-shadow {
+  position: absolute;
+  left: 15%;
+  top: 105%;
+  width: 70%;
+  height: 10%;
+  background: #000;
+  border-radius: 50%;
+  filter: blur(4px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+
+.wos-backend-landmark:is(:hover, :focus-visible, [aria-expanded="true"]) .wos-backend-emblem {
+  color: #94c5b3;
+  opacity: 0.85;
+  transform: translateY(-8px);
+}
+.wos-backend-landmark:is(:hover, :focus-visible, [aria-expanded="true"]) .wos-backend-facet { fill: #527d80; }
+.wos-backend-landmark:is(:hover, :focus-visible, [aria-expanded="true"]) .wos-backend-light { stroke: #b1dfce; }
+.wos-backend-landmark[data-motion-paused="true"] :is(.wos-backend-emblem, .wos-backend-facet, .wos-backend-light) {
+  transition: none;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wos-backend-landmark :is(.wos-backend-emblem, .wos-backend-facet, .wos-backend-light) {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+.wos-landmark-preview {
+  position: absolute;
+  width: max-content;
+  max-width: min(14rem, calc(100vw - 2rem));
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.5rem;
+  background: #101c26;
+  color: var(--wos-docker-copy);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 30%);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  transform: translateX(-50%);
+}
+
+.wos-landmark-card {
+  position: fixed;
+  left: var(--landmark-card-left, 1rem);
+  top: var(--landmark-card-top, 1rem);
+  width: min(22rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 6rem);
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem;
+  pointer-events: auto;
+  border: 1px solid #3d637a;
+  border-radius: 1rem;
+  background: #2f4558;
+  color: var(--wos-ink);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 40%);
+}
+
+.wos-landmark-card::backdrop { background: transparent; }
+
+@media (pointer: coarse) {
+  .wos-landmark-trigger { min-height: 44px; }
+}
+
+
+@media (min-width: 1024px) {
+  .wos-map-action { order: 1; }
+  .wos-profile-activity { order: 2; }
+}
+
+@media (max-width: 1023px) {
+  .wos { --wos-map-column: 0rem; }
+  .wos-map-plane { transform-origin: 57% 57%; }
+  .wos-masthead { height: 68px; padding-inline: 24px; }
+  .wos-wordmark { font-size: 23px; }
+  .wos-masthead-location { display: none; }
+  .wos-contact-action { font-size: 12px; }
+  .wos-profile-container { width: 100%; }
+  .wos-profile { width: 100%; min-width: 0; padding: 88px 24px 40px; }
+  .wos-profile-name { font-size: clamp(4.5rem, 15vw, 6rem); line-height: 1.02; }
+  .wos-profile-intro { margin-top: 22px; font-size: 21px; }
+  .wos-profile-bio { margin-top: 10px; }
+  .wos-profile-actions { margin-top: 18px; gap: 28px; }
+  .wos-profile-actions button { flex: 1; max-width: 200px; }
+  .wos-map-action { margin-top: 8px; font-size: 12px; }
+  .wos-profile-status { margin-top: 12px; }
+  .wos-mobile-project { display: block; width: 100%; max-width: 560px; margin-top: 26px; overflow: hidden; border-radius: 8px; background: var(--wos-window-surface); color: var(--wos-window-ink); text-align: left; }
+  .wos-mobile-project-image { display: block; }
+  .wos-mobile-project-image img { width: 100%; height: auto; }
+  .wos-mobile-project-caption { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 16px; padding: 16px; }
+  .wos-mobile-project-caption strong { font-family: var(--font-wos-display), sans-serif; font-size: 26px; font-weight: 400; }
+  .wos-mobile-project-caption > span { grid-row: 2; font-size: 11px; color: var(--wos-window-muted); }
+  .wos-mobile-project-caption svg { grid-column: 2; grid-row: 1 / 3; }
+  .wos[data-mobile-map="false"] .wos-landmarks { display: none; }
+  .wos[data-mobile-map="false"] .wos-profile { background: linear-gradient(180deg, rgb(16 20 26 / 98%), rgb(16 20 26 / 92%)); }
+  .wos[data-mobile-map="true"] .wos-profile-details { display: none; }
+  .wos[data-mobile-map="true"] .wos-profile-container { height: auto; }
+  .wos[data-mobile-map="true"] .wos-profile { height: auto; padding-top: 88px; padding-bottom: 12px; background: linear-gradient(#10141a, rgb(16 20 26 / 85%), transparent); }
+  .wos[data-mobile-map="true"] .wos-profile-name { display: none; }
+  .wos[data-mobile-map="true"] .wos-map-action { margin-top: 0; }
+  .wos-map-image { mask-image: linear-gradient(transparent, #000 8% 91%, transparent); }
+  .wos-map-shade { display: none; }
+  .wos-desktop { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  .wos-taskbar { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); width: calc(100% - 24px); max-width: 580px; height: 64px; padding: 5px; }
+  .wos-taskbar-apps { flex: 1; }
+  .wos-taskbar-item { flex: 1; }
+  .wos-taskbar-app { flex: 1; width: 100%; padding-inline: 2px; font-size: 10px; }
+  .wos-taskbar-controls { position: static; width: auto; margin-left: 2px; }
+  .wos-taskbar-pause { width: 44px; height: 44px; }
+  .wos-taskbar-desktop { display: none; }
+  .wos-maximize, .wos-resize-grip, .wos-landmark-preview { display: none; }
+  .wos-window-titlebar { min-height: 52px; }
+  .wos-window-titlebar button { width: 44px; height: 44px; }
+  .wos-window > .wos-window-content { padding: 22px; }
+  .wos-landmark-card { left: 12px; right: 12px; top: auto; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); width: auto; max-height: calc(100dvh - 170px); }
+  .wos-window:not(.wos-window-boot) {
+    left: 12px !important; right: 12px !important; top: 72px !important; bottom: 4px !important;
+    width: auto !important; height: auto !important; max-width: none !important; max-height: none !important;
+    margin: 0 !important; transform: none !important;
+  }
+}
+@media (max-height: 720px) and (min-width: 1024px) {
+  .wos-profile { padding-top: 96px; }
+  .wos-profile-name { font-size: 4.5rem; }
+  .wos-profile-intro { margin-top: 18px; font-size: 19px; }
+  .wos-profile-bio { font-size: 11px; }
+  .wos-profile-status { margin-top: 18px; }
+  .wos-profile-actions { margin-top: 14px; }
+  .wos-map-action { margin-top: 14px; }
+  .wos-window-boot { top: 16%; width: clamp(26rem, 36vw, 31rem); max-height: 80%; }
+  .wos-project-folio { gap: 14px; }
+  .wos-folio-heading h2 { font-size: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wos :is(.wos-btn, .wos-profile-actions svg) { transition: none; }
+  .wos-btn:active { transform: none; }
+}
+
+.wos-projects > h2, .wos-contact > h2 { font-family: var(--font-wos-display), sans-serif; font-size: 48px; font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; }
+.wos-project-entry { border-color: var(--wos-line); }
+.wos-project-entry h3 { font-size: 24px; font-weight: 500; letter-spacing: -0.025em; }
+.wos-project-entry > img { border: none; border-radius: 5px; }
+.wos-stack-item { font-size: 11px; color: var(--wos-mute); padding: 2px 8px 2px 0; }
+.wos-stack-item + .wos-stack-item { padding-left: 8px; border-left: 1px solid var(--wos-line); }
+.wos-contact-email { padding-block: 16px; border-block: 1px solid var(--wos-line); font-size: clamp(15px, 1.4vw, 20px); letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.wos-contact-email a { text-decoration: underline; text-underline-offset: 0.2em; }
+@keyframes wos-name-reveal {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(12px); }
+  to { clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wos-profile-name > span { animation: wos-name-reveal 700ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .wos-profile-name > span:last-child { animation-delay: 80ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wos-profile-actions button:hover svg,
+  .wos-folio-open:active { transform: none; }
 }

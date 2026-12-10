@@ -22,8 +22,8 @@ export default function BlogPage() {
       {categories.length > 0 ? (
         <ul>
           {categories.map((cat, idx) => (
-            <FadeIn key={cat.slug} direction="up" delay={0.05 * (idx + 1)}>
-              <li className="border-b border-border">
+            <li key={cat.slug} className="border-b border-border">
+              <FadeIn direction="up" delay={0.05 * (idx + 1)}>
                 <Link
                   href={`/blog/category/${cat.slug}`}
                   className="group grid grid-cols-12 gap-3 py-4 md:py-5 items-baseline transition-colors hover:bg-surface/40 -mx-3 px-3 rounded-sm"
@@ -48,8 +48,8 @@ export default function BlogPage() {
                     </span>
                   </div>
                 </Link>
-              </li>
-            </FadeIn>
+              </FadeIn>
+            </li>
           ))}
         </ul>
       ) : (

@@ -21,9 +21,9 @@ export default function AntwerpMapSvg() {
         alt=""
         aria-hidden="true"
         decoding="async"
-        fetchPriority="low"
+        fetchPriority="high"
         draggable={false}
-        className="absolute max-w-none select-none"
+        className="wos-map-image absolute max-w-none select-none"
         style={{
           left: `calc(50cqw - ${k} * ${RING.x + RING.w / 2 - fx})`,
           top: `calc(50cqh - ${k} * ${RING.y + RING.h / 2 - fy})`,

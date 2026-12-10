@@ -50,6 +50,7 @@ export default function Printer() {
 
   return (
     <div>
+    <h2 className="sr-only">The printer</h2>
     <div
       ref={cardRef}
       onPointerEnter={() => setHoverTick((n) => n + 1)}

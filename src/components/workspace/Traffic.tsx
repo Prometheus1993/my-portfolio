@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useMotionPaused } from "./MotionContext";
 import { ringFrame } from "./mapFrame";
+import { drawHarborTraffic } from "./harborTraffic";
 
 const SPEED_PX = 20; // free-flow screen pixels per second
 const TAU = Math.PI * 2;
@@ -166,6 +167,7 @@ export default function Traffic() {
     let raf = 0;
     let last = 0;
     let clock = 0;
+    let harborDistance = 0;
     const el = canvas.current!;
     const ctx = el.getContext("2d")!;
     let cw = 0;
@@ -381,6 +383,7 @@ export default function Traffic() {
         ctx.fill();
       }
       ctx.globalAlpha = 1;
+      drawHarborTraffic(ctx, harborDistance, k, ox, oy);
     };
 
     const frame = (t: number) => {
@@ -390,6 +393,7 @@ export default function Traffic() {
       last = t;
       clock += dt;
       const unit = (SPEED_PX * dt) / k;
+      harborDistance += unit;
       for (const d of dots) {
         if (d.dying) {
           d.fade -= dt / FADE_S;

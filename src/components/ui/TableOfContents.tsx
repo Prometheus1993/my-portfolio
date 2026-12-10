@@ -101,7 +101,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ sections: propSection
             onClick={() => scrollToSection(section.id)}
             className={`block w-full text-left px-3 py-2 rounded-md text-sm transition-all duration-200 ${
               activeSection === section.id
-                ? "bg-red-ink text-accent font-medium"
+                ? "bg-red-ink text-bone font-medium"
                 : "text-foreground-muted hover:bg-bone-raised"
             }`}
           >

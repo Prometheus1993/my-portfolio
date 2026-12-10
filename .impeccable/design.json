@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-18T12:34:50.267115+00:00",
+  "title": "Design System: Antwerp Desktop",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "folio",
+        "value": "0 24px 64px -24px rgb(0 0 0 / 60%)",
+        "purpose": "Graphite windows above the city"
+      }
+    ],
+    "motion": [
+      {
+        "name": "window-entry",
+        "value": "200ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Responsive window entry"
+      },
+      {
+        "name": "name-reveal",
+        "value": "700ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "One initial type reveal, disabled under reduced motion"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "desktop",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "primary-button",
+      "description": "Open a project from a graphite folio.",
+      "html": "<button class=\"folio-open\">Open project <span aria-hidden=\"true\">\u2192</span></button>",
+      "css": ".folio-open { display:flex;align-items:center;gap:36px;min-height:42px;padding:0 16px;background:#d4c3aa;color:#242b2e;border:0;border-radius:4px;font:12px system-ui; } .folio-open:focus-visible {outline:2px solid #d4c3aa;outline-offset:4px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A dark Antwerp desktop with graphite project folios",
+    "overview": "Dark city, expressive type and graphite windows with warm light text.",
+    "keyCharacteristics": [
+      "Dark original map",
+      "Condensed display type",
+      "Graphite project folios",
+      "Floating five-app dock",
+      "Direct technical evidence"
+    ],
+    "rules": [
+      {
+        "name": "Dark city",
+        "body": "The Antwerp background stays dark and unfiltered.",
+        "section": "colors"
+      },
+      {
+        "name": "Media ink",
+        "body": "Media overlays use a dedicated light foreground against their dark backing.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Reserve room for the dock in desktop window bounds.",
+      "Keep the essential paths direct."
+    ],
+    "donts": [
+      "Do not revive the rejected light blue map or basic blue-window styling.",
+      "Do not restore the rejected bright ivory window backgrounds."
+    ]
+  }
+}

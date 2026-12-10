@@ -6,17 +6,16 @@ I'm a fullstack developer based in Antwerp. This is where I share my projects, t
 
 ## Design
 
-Inspired by the YoRHa menus in NieR:Automata: muted colors, condensed headings, HUD details, and subtle grain. A boot sequence and keyboard command palette carry that influence through the site.
+Workspace OS presents my work in desktop-style windows over a map of Antwerp. The previous portfolio design is available at `/archive`.
 
 ## Highlights
 
 - **Case studies** covering the work, technical choices, and outcomes of selected projects.
-- **AI assistant** that answers questions about my experience, skills, and projects using Google Gemini and the Vercel AI SDK.
-- **Command palette** for quick navigation with `⌘K` or `Ctrl+K`.
+- **Antwerp map** with my education at AP and recent public GitHub activity in the harbor.
 - **Blog** with notes from my software development internship at Brightest.
 
 ## Tech stack
 
-Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · GSAP · Lenis · Vercel AI SDK
+Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · GSAP · Lenis
 
 Hosted on Vercel, with Vercel Analytics and Speed Insights.

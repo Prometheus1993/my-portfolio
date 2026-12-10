@@ -25,17 +25,20 @@ export default function ContactContent() {
   };
 
   return (
-    <div className="space-y-4">
-      <h2 className="text-2xl font-semibold tracking-tight">Contact</h2>
-      <p className="wos-mono text-base">
-        <span ref={emailRef}>{email}</span>
+    <div className="wos-contact space-y-4">
+      <h2 className="text-2xl font-semibold tracking-tight">Let’s talk.</h2>
+      <p className="text-sm leading-relaxed text-[var(--wos-docker-copy)]">
+        Want to talk about a project or working together? Send me an email or connect on LinkedIn.
+      </p>
+      <p className="wos-contact-email">
+        <a href={`mailto:${email}`}><span ref={emailRef}>{email}</span></a>
       </p>
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" onClick={copy} className="wos-btn wos-btn-accent">
           Copy email
         </button>
-        <a href={`mailto:${email}`} className="wos-btn">
-          Open mail app
+        <a href={`https://${portfolioData.contact.linkedin}`} target="_blank" rel="noopener noreferrer" className="wos-btn">
+          LinkedIn <span aria-hidden="true">↗</span>
         </a>
         <span role="status" className="wos-mono text-[13px] text-[var(--wos-mute)]">
           {status}

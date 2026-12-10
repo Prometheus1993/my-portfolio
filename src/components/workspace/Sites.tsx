@@ -3,11 +3,11 @@ import Image from "next/image";
 export const SOLACE_STACK = ["React", "TypeScript", "Node", "SQLite", "Electron", "Vitest"];
 const WOS_STACK = ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"];
 
-function Chips({ items }: { items: string[] }) {
+export function Chips({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-wrap gap-2" aria-label="Stack">
       {items.map((s) => (
-        <li key={s} className="wos-mono rounded-full border border-white/10 px-2.5 py-1 text-[13px] text-[var(--wos-mute)]">
+        <li key={s} className="wos-stack-item">
           {s}
         </li>
       ))}
@@ -23,12 +23,12 @@ function RepoLink({ href, name }: { href: string; name: string }) {
   );
 }
 
-export default function SitesContent() {
+export default function SitesContent({ onOpenSolace }: { onOpenSolace: () => void }) {
   return (
-    <div className="space-y-8">
-      <h2 className="text-2xl font-semibold tracking-tight">Sites</h2>
+    <div className="wos-projects space-y-8">
+      <h2 className="text-2xl font-semibold tracking-tight">Selected work</h2>
 
-      <article className="space-y-3">
+      <article className="wos-project-entry space-y-3">
         <Image
           src="/sites/solace-desk.png"
           alt="Solace, the desk view"
@@ -42,13 +42,16 @@ export default function SitesContent() {
           A local-first personal OS that tracks training, study and reading in one SQLite file.
         </p>
         <Chips items={SOLACE_STACK} />
-        <RepoLink href="https://github.com/Prometheus1993/solace-os" name="Solace" />
+        <button type="button" onClick={onOpenSolace} className="wos-btn w-fit">Open Solace</button>
       </article>
 
-      <article className="space-y-3 border-t border-white/[0.07] pt-6">
+      <article className="wos-project-entry space-y-3 border-t pt-6">
         <h3 className="text-lg font-semibold tracking-tight">Workspace OS</h3>
         <p className="text-sm leading-relaxed text-[var(--wos-ink)]">
           This portfolio, built as a desktop workspace with draggable windows and a taskbar.
+        </p>
+        <p className="text-sm leading-relaxed text-[var(--wos-docker-copy)]">
+          In the harbor, each container represents a public GitHub repository and each ship a recent commit. The server checks current repository visibility before sending activity to the browser, so private work stays private.
         </p>
         <Chips items={WOS_STACK} />
         <RepoLink href="https://github.com/Prometheus1993/my-portfolio" name="Workspace OS" />
