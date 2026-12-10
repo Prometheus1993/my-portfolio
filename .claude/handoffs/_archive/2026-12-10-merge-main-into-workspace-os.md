@@ -1,3 +1,5 @@
+ARCHIVED 2026-12-10: merge done in 9f705c2 (lint, tsc, build passed; only 2 known postcss-selector-parser audit findings).
+
 # Handoff: merge main into workspace-os (2026-12-10)
 
 ## Goal
